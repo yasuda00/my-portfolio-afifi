@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDownRight, ArrowUpRight, Code2, Sparkles } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { useSyncExternalStore } from "react";
 import { Badge } from "@/components/ui/badge";
 import { BentoGrid } from "@/components/ui/bento-grid";
 import { BlurFade } from "@/components/ui/blur-fade";
@@ -14,6 +14,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Project } from "@/data/projects";
 
 const categories = ["All", "AI tools", "Upcoming"] as const;
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const subscribeMotion = (callback: () => void) => {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+};
+const motionSnapshot = () => window.matchMedia(motionQuery).matches;
+const serverMotionSnapshot = () => true;
 
 function ProjectCard({ project, index, reduced }: { project: Project; index: number; reduced: boolean }) {
   const label = project.featured ? project.title : `${project.title}, project ${index}`;
@@ -44,7 +52,7 @@ function ProjectCard({ project, index, reduced }: { project: Project; index: num
 }
 
 export function Portfolio({ projects }: { projects: Project[] }) {
-  const reduced = useReducedMotion() ?? false;
+  const reduced = useSyncExternalStore(subscribeMotion, motionSnapshot, serverMotionSnapshot);
   return <main className="mx-auto min-h-screen w-full max-w-6xl px-5 pb-12 pt-8 sm:px-10 sm:pt-12">
     <header className="flex items-center justify-between border-b border-white/10 pb-6"><a href="#top" className="font-mono text-sm font-semibold tracking-tight text-white">afifi<span className="text-cyan-300">.</span>dev</a><span className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">Developer portfolio</span></header>
     <div id="top"><BlurFade initial={false} duration={reduced ? 0 : 0.5}><section className="pb-16 pt-20 sm:pb-24 sm:pt-28"><p className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300"><span className="size-2 rounded-full bg-cyan-300" /> Selected work</p><h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-[-0.055em] text-white sm:text-7xl">Ideas, built for <span className="text-zinc-500">the real world.</span></h1><p className="mt-6 max-w-lg text-base leading-7 text-zinc-400 sm:text-lg">A collection of projects exploring thoughtful software and useful experiences.</p><a href="#projects" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-cyan-200 hover:text-white">Explore projects <ArrowDownRight size={16} /></a></section></BlurFade></div>
