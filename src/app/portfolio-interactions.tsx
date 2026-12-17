@@ -34,7 +34,7 @@ export function Navigation() {
   }, []);
 
   return <nav className="mt-16 hidden lg:block" aria-label="Section navigation"><ul>
-    {sections.map((section) => <li key={section}><a href={`#${section}`} aria-current={active === section ? "location" : undefined} className="nav-link group flex w-max items-center py-3"><span className="nav-indicator mr-4 h-px w-8 bg-slate-600" /><span className="text-xs font-bold uppercase tracking-widest">{section}</span></a></li>)}
+    {sections.map((section) => <li key={section}><a href={`#${section}`} onClick={() => setActive(section)} aria-current={active === section ? "location" : undefined} className="nav-link group flex w-max items-center py-3"><span className="nav-indicator mr-4 h-px w-8 bg-slate-600" /><span className="text-xs font-bold uppercase tracking-widest">{section}</span></a></li>)}
   </ul></nav>;
 }
 
