@@ -20,10 +20,10 @@ export default function Home() {
               <Navigation />
             </div>
             <ul className="mt-8 flex items-center gap-5" aria-label="Social links">
-              <li><a className="social-link" href="https://github.com/yasuda00" aria-label="GitHub"><Code2 aria-hidden="true" size={24} /></a></li>
+              <li><a className="social-link" href="https://github.com/yasuda00" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Code2 aria-hidden="true" size={24} /></a></li>
             </ul>
           </header>
-          <main id="main" className="pt-24 lg:w-[52%] lg:py-24">
+          <main id="main" tabIndex={-1} className="pt-24 lg:w-[52%] lg:py-24">
             <section id="about" className="portfolio-section mb-16 md:mb-24 lg:mb-36" aria-labelledby="about-heading">
               <h2 id="about-heading" className="section-heading">About</h2>
               <p>A collection of projects exploring thoughtful software and useful experiences.</p>
@@ -36,7 +36,7 @@ export default function Home() {
               <h2 id="projects-heading" className="section-heading">Projects</h2>
               <ul className="group/list project-list">
                 {projects.map((project) => (
-                  <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:group-hover/list:opacity-50">
+                  <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8">
                     <div aria-hidden="true" className="project-thumbnail aspect-video rounded border-2 border-slate-200/10 sm:col-span-2">
                       {project.liveUrl && <Mail size={25} strokeWidth={1.4} />}
                     </div>

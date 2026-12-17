@@ -10,7 +10,7 @@ export function Navigation() {
   useEffect(() => {
     const elements = sections.map((id) => document.getElementById(id)).filter((element): element is HTMLElement => element !== null);
     const update = () => {
-      const line = window.innerHeight * 0.3;
+      const line = 97;
       const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current: (typeof sections)[number] = "about";
       for (const element of elements) {
@@ -19,7 +19,7 @@ export function Navigation() {
       if (atBottom) current = "projects";
       setActive(current);
     };
-    const observer = new IntersectionObserver(update, { rootMargin: "-30% 0px -69% 0px", threshold: 0 });
+    const observer = new IntersectionObserver(update, { rootMargin: "-96px 0px -1px 0px", threshold: 0 });
     elements.forEach((element) => observer.observe(element));
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
