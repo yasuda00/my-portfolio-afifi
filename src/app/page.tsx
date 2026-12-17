@@ -36,7 +36,7 @@ export default function Home() {
               <h2 id="projects-heading" className="section-heading">Projects</h2>
               <ul className="group/list project-list">
                 {projects.map((project) => (
-                  <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:group-has-[.project-item:hover]/list:opacity-50 lg:hover:!opacity-100 lg:focus-within:!opacity-100 lg:hover:bg-slate-800/50 lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]">
+                  <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:[@media(hover:hover)]:group-has-[.project-item:hover]/list:opacity-50 lg:focus-within:!opacity-100 lg:hover:!opacity-100 lg:hover:bg-slate-800/50 lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]">
                     <div aria-hidden="true" className="project-thumbnail aspect-video rounded border-2 border-slate-200/10 sm:col-span-2">
                       {project.liveUrl && <Mail size={25} strokeWidth={1.4} />}
                     </div>
