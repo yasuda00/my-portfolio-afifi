@@ -59,10 +59,13 @@ export function Spotlight() {
       });
     };
     const leave = (event: PointerEvent) => { if (!event.relatedTarget) clear(); };
+    const visibility = () => { if (document.hidden) clear(); };
+    window.addEventListener("blur", clear);
+    document.addEventListener("visibilitychange", visibility);
     window.addEventListener("pointermove", move);
     document.addEventListener("pointerout", leave);
     media.addEventListener("change", clear);
-    return () => { clear(); window.removeEventListener("pointermove", move); document.removeEventListener("pointerout", leave); media.removeEventListener("change", clear); };
+    return () => { clear(); window.removeEventListener("blur", clear); document.removeEventListener("visibilitychange", visibility); window.removeEventListener("pointermove", move); document.removeEventListener("pointerout", leave); media.removeEventListener("change", clear); };
   }, []);
   return <div ref={ref} className="spotlight" aria-hidden="true" />;
 }

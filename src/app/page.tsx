@@ -10,7 +10,7 @@ export default function Home() {
     <div id="top" className={`${inter.className} min-h-screen bg-[#0f172a] text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900`}>
       <Spotlight />
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="relative mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:px-24 lg:py-0">
+      <div className="relative mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:py-0">
         <div className="lg:flex lg:justify-between lg:gap-4">
           <header className="portfolio-header lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
             <div>
@@ -36,7 +36,7 @@ export default function Home() {
               <h2 id="projects-heading" className="section-heading">Projects</h2>
               <ul className="group/list project-list">
                 {projects.map((project) => (
-                  <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8">
+                  <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:group-has-[.project-item:hover]/list:opacity-50 lg:hover:!opacity-100 lg:focus-within:!opacity-100 lg:hover:bg-slate-800/50 lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]">
                     <div aria-hidden="true" className="project-thumbnail aspect-video rounded border-2 border-slate-200/10 sm:col-span-2">
                       {project.liveUrl && <Mail size={25} strokeWidth={1.4} />}
                     </div>
