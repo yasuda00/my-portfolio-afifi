@@ -1,5 +1,5 @@
 import { Inter } from "next/font/google";
-import { ArrowUpRight, Github, Mail } from "lucide-react";
+import { ArrowUpRight, Code2, Mail } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Navigation, Spotlight } from "./portfolio-interactions";
 
@@ -20,7 +20,7 @@ export default function Home() {
               <Navigation />
             </div>
             <ul className="mt-8 flex items-center gap-5" aria-label="Social links">
-              <li><a className="social-link" href="https://github.com/yasuda00" aria-label="GitHub"><Github aria-hidden="true" size={24} /></a></li>
+              <li><a className="social-link" href="https://github.com/yasuda00" aria-label="GitHub"><Code2 aria-hidden="true" size={24} /></a></li>
             </ul>
           </header>
           <main id="main" className="pt-24 lg:w-[52%] lg:py-24">
