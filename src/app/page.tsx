@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
-import { ArrowUpRight, Code2, Mail } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Navigation, Spotlight } from "./portfolio-interactions";
 
@@ -37,8 +38,8 @@ export default function Home() {
               <ul className="group/list project-list">
                 {projects.map((project) => (
                   <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:[@media(hover:hover)]:group-has-[.project-item:hover]/list:opacity-50 lg:hover:!opacity-100 lg:focus-within:!opacity-100">
-                    <div aria-hidden="true" className="project-thumbnail aspect-video rounded border-2 border-slate-200/10 sm:col-span-2">
-                      {project.liveUrl && <Mail size={25} strokeWidth={1.4} />}
+                    <div aria-hidden="true" className="project-thumbnail relative aspect-video overflow-hidden rounded border-2 border-slate-200/10 sm:col-span-2">
+                      {project.id === "ai-mail-butler" && <Image src="/ai-mail-butler.png" alt="" fill sizes="(min-width: 640px) 20vw, 100vw" className="object-contain" />}
                     </div>
                     <div className="sm:col-span-6">
                       <h3 className="font-medium leading-snug text-slate-200">
