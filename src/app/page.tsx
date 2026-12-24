@@ -1,14 +1,11 @@
-import { Inter } from "next/font/google";
 import Image from "next/image";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Navigation, Spotlight } from "./portfolio-interactions";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
-
 export default function Home() {
   return (
-    <div id="top" className={`${inter.className} min-h-screen bg-[#0f172a] text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900`}>
+    <div id="top" className="min-h-screen bg-[#0f172a] text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900">
       <Spotlight />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="relative mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:py-0">
@@ -39,7 +36,7 @@ export default function Home() {
                 {projects.map((project) => (
                   <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:[@media(hover:hover)]:group-has-[.project-item:hover]/list:opacity-50 lg:hover:!opacity-100 lg:focus-within:!opacity-100">
                     <div aria-hidden="true" className="project-thumbnail relative aspect-video overflow-hidden rounded border-2 border-slate-200/10 sm:col-span-2">
-                      {project.id === "ai-mail-butler" && <Image src="/ai-mail-butler.png" alt="" fill sizes="(min-width: 640px) 20vw, 100vw" className="object-contain" />}
+                      {project.thumbnail && <Image src={project.thumbnail} alt="" fill sizes="(min-width: 640px) 20vw, 100vw" className="object-contain" />}
                     </div>
                     <div className="sm:col-span-6">
                       <h3 className="font-medium leading-snug text-slate-200">
