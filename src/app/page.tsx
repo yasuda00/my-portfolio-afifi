@@ -45,7 +45,7 @@ export default function Home() {
                       <p className="mt-2 text-sm leading-normal">{project.description}</p>
                       {project.highlights.length > 0 && <p className="mt-2 text-sm leading-normal">{project.highlights.join(" · ")}</p>}
                       {(project.githubUrl || project.apiGithubUrl) && <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-slate-300">
-                        {project.githubUrl && <a className="inline-link" href={project.githubUrl} target="_blank" rel="noreferrer">Frontend repository <span className="sr-only">for {project.title}</span>↗</a>}
+                        {project.githubUrl && <a className="inline-link" href={project.githubUrl} target="_blank" rel="noreferrer">{project.apiGithubUrl ? "Frontend repository" : "Repository"} <span className="sr-only">for {project.title}</span>↗</a>}
                         {project.apiGithubUrl && <a className="inline-link" href={project.apiGithubUrl} target="_blank" rel="noreferrer">API repository <span className="sr-only">for {project.title}</span>↗</a>}
                       </div>}
                       {project.techStack.length > 0 && <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>{project.techStack.map((tech) => <li key={tech} className="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">{tech}</li>)}</ul>}

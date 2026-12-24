@@ -12,6 +12,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "snap-split",
+    title: "SnapSplit",
+    techStack: ["Nuxt 4", "Vue 3", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Gemini", "Liveblocks"],
+    description: "A Malaysian makan bill splitter. Snap a receipt and Gemini transcribes it into an editable draft, then the host opens a live split room where diners claim their own dishes. Shares recalculate in real time, foreign bills keep their original currency alongside a MYR estimate, and guests can settle by DuitNow QR with Gemini-verified transfer receipts.",
+    highlights: ["Receipt photo to itemized draft via Gemini transcription", "Real-time dish claiming rooms synced with Liveblocks", "Host settlement with DuitNow QR and duplicate-checked transfer verification"],
+    thumbnail: "/snap-split.png",
+    liveUrl: "https://snap-split-pearl.vercel.app",
+    githubUrl: "https://github.com/yasuda00/snap-split",
+    apiGithubUrl: null,
+  },
+  {
     id: "ai-mail-butler",
     title: "AI Mail Butler",
     techStack: ["Vue.js", "Express.js", "REST API", "Composio SDK", "Mastra", "PostgreSQL"],
