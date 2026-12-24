@@ -36,7 +36,7 @@ export default function Home() {
                 {projects.map((project) => (
                   <li key={project.id} className="project-item group relative grid gap-4 sm:grid-cols-8 lg:[@media(hover:hover)]:group-has-[.project-item:hover]/list:opacity-50 lg:hover:!opacity-100 lg:focus-within:!opacity-100">
                     <div aria-hidden="true" className="project-thumbnail relative aspect-video overflow-hidden rounded border-2 border-slate-200/10 sm:col-span-2">
-                      {project.thumbnail && <Image src={project.thumbnail} alt="" fill sizes="(min-width: 640px) 20vw, 100vw" className="object-contain" />}
+                      {project.thumbnail && <Image src={project.thumbnail} alt="" fill sizes="(min-width: 640px) 20vw, 100vw" className="object-cover object-top" />}
                     </div>
                     <div className="sm:col-span-6">
                       <h3 className="font-medium leading-snug text-slate-200">
