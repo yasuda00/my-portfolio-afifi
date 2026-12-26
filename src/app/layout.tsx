@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Afifi | Developer portfolio",
-  description: "A selection of developer projects, including AI Mail Butler.",
+  description: "Muhammad Afifi — full-stack developer working in Next.js, Vue, Laravel, and PostgreSQL.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

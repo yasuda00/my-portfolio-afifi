@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const sections = ["about", "experience", "projects"] as const;
+const sections = ["about", "experience", "education", "projects"] as const;
 
 export function Navigation() {
   const [active, setActive] = useState<(typeof sections)[number]>("about");

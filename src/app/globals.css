@@ -15,6 +15,8 @@ a:focus-visible { outline: 2px solid #5eead4; outline-offset: 4px; border-radius
 .portfolio-section { scroll-margin-top: 6rem; }
 .section-heading { margin-bottom: 1.5rem; color: #e2e8f0; font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .project-list { display: grid; gap: 2rem; }
+.experience-list { border-top: 1px solid rgba(148, 163, 184, .12); }
+.experience-item { border-bottom: 1px solid rgba(148, 163, 184, .12); transition: opacity 150ms, background-color 150ms; }
 .project-item { transition: opacity 150ms, background-color 150ms, box-shadow 150ms; }
 .project-thumbnail { display: grid; place-items: center; color: #5eead4; background: #1e293b; }
 .project-title:hover, .project-title:focus-visible, .inline-link:hover, .inline-link:focus-visible { color: #5eead4; }

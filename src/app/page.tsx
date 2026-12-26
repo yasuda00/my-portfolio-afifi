@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { projects } from "@/data/projects";
+import { roles, education, skills } from "@/data/resume";
 import { Navigation, Spotlight } from "./portfolio-interactions";
 
 export default function Home() {
@@ -24,11 +25,43 @@ export default function Home() {
           <main id="main" tabIndex={-1} className="pt-24 lg:w-[52%] lg:py-24">
             <section id="about" className="portfolio-section mb-16 md:mb-24 lg:mb-36" aria-labelledby="about-heading">
               <h2 id="about-heading" className="section-heading">About</h2>
-              <p>A collection of projects exploring thoughtful software and useful experiences.</p>
+              <div className="space-y-4">
+                <p>I build full-stack web applications — Next.js, Vue, Laravel, PostgreSQL — and I care most about the part after launch: correct edge cases, safe retries, and interfaces people can use without instructions.</p>
+                <p>Before writing software full time, I spent a year on the commercial side at GITN Sdn Berhad, coordinating vendors and reviewing scope and quotations for enterprise and government clients. That is where I picked up the habit of pinning down requirements before building, and of questioning a number until it holds up.</p>
+                <p>I studied Netcentric Computing at UiTM Jasin, where my final year project aggregated ratings and reviews from IMDb, Rotten Tomatoes, and Letterboxd into a single Laravel application.</p>
+                <ul className="flex flex-wrap gap-2 pt-2" aria-label="Toolkit">{skills.map((skill) => <li key={skill} className="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">{skill}</li>)}</ul>
+              </div>
             </section>
             <section id="experience" className="portfolio-section mb-16 md:mb-24 lg:mb-36" aria-labelledby="experience-heading">
               <h2 id="experience-heading" className="section-heading">Experience</h2>
-              <p>Experience details are not listed here.</p>
+              <ul className="group/list experience-list">
+                {roles.map((role) => (
+                  <li key={role.id} className="experience-item group relative grid gap-2 py-5 sm:grid-cols-8 lg:[@media(hover:hover)]:group-has-[.experience-item:hover]/list:opacity-50 lg:hover:!opacity-100 lg:focus-within:!opacity-100">
+                    <p className="text-xs font-bold uppercase tracking-widest sm:col-span-2">{role.period}</p>
+                    <div className="sm:col-span-6">
+                      <h3 className="font-medium leading-snug text-slate-200">{role.role} · {role.company}</h3>
+                      <p className="mt-2 text-sm leading-normal">{role.summary}</p>
+                      <ul className="mt-3 list-disc space-y-1 pl-4 text-sm leading-normal">{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                      {role.techStack.length > 0 && <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${role.role} technologies`}>{role.techStack.map((tech) => <li key={tech} className="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">{tech}</li>)}</ul>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section id="education" className="portfolio-section mb-16 md:mb-24 lg:mb-36" aria-labelledby="education-heading">
+              <h2 id="education-heading" className="section-heading">Education</h2>
+              <ul className="experience-list">
+                {education.map((entry) => (
+                  <li key={entry.id} className="experience-item grid gap-2 py-5 sm:grid-cols-8">
+                    <p className="text-xs font-bold uppercase tracking-widest sm:col-span-2">{entry.period}</p>
+                    <div className="sm:col-span-6">
+                      <h3 className="font-medium leading-snug text-slate-200">{entry.qualification}</h3>
+                      <p className="mt-1 text-sm">{entry.school}</p>
+                      <p className="mt-2 text-sm leading-normal">{entry.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </section>
             <section id="projects" className="portfolio-section mb-16 md:mb-24 lg:mb-36" aria-labelledby="projects-heading">
               <h2 id="projects-heading" className="section-heading">Projects</h2>
