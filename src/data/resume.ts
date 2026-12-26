@@ -75,7 +75,7 @@ export const education: Education[] = [
 ];
 
 export const skills = [
-  "PHP", "Laravel", "JavaScript", "Vue.js", "MySQL", "HTML & CSS",
-  "Next.js", "React", "TypeScript", "PostgreSQL", "Tailwind CSS",
-  "XAMPP", "Visual Studio Code", "Git",
+  "PHP", "Laravel", "JavaScript", "Vue.js", "Nuxt.js", "MySQL", "HTML & CSS",
+  "Next.js", "React", "TypeScript", "PostgreSQL", "Tailwind CSS", "shadcn/ui",
+  "XAMPP", "Visual Studio Code", "Git", "Hermes Agent",
 ];
