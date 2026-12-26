@@ -12,6 +12,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "social-media-blaster",
+    title: "Threads Studio",
+    techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "Drizzle ORM", "Gemini", "TipTap"],
+    description: "A private workspace for drafting, scheduling, and publishing Meta Threads chains. A card-by-card composer autosaves every edit locally and then to the server, Gemini drafts notes into a sequence or polishes a selected post, and a scheduler publishes chains through the Threads API with container reuse so an uncertain retry never reposts a card.",
+    highlights: ["Card-based Threads composer with local-first draft autosave", "Gemini-assisted drafting and per-post polish", "Scheduled publishing through the Threads API with safe retries"],
+    thumbnail: "/social-media-blaster.png",
+    liveUrl: "https://social-media-blaster.vercel.app",
+    githubUrl: "https://github.com/yasuda00/social-media-blaster",
+    apiGithubUrl: null,
+  },
+  {
     id: "snap-split",
     title: "SnapSplit",
     techStack: ["Nuxt 4", "Vue 3", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Gemini", "Liveblocks"],
