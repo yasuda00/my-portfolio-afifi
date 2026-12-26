@@ -44,15 +44,4 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/yasuda00/ai-mail-butler-vuejs",
     apiGithubUrl: "https://github.com/yasuda00/ai-mail-butler-api-v2",
   },
-  ...[1, 2].map((number): Project => ({
-    id: `upcoming-${number}`,
-    title: "Upcoming soon",
-    techStack: [],
-    description: "Details are not yet available.",
-    highlights: [],
-    thumbnail: null,
-    liveUrl: null,
-    githubUrl: null,
-    apiGithubUrl: null,
-  })),
 ];
